@@ -2,8 +2,8 @@ import math,json,os
 from statistics import*
 Q='insufficient_data'
 def c(t,v):
- T=[q for q,e in zip(t,v)if e>.25]
- R=[math.log10(e)for e in v if e>.25]
+ T=[p for p,y in zip(t,v)if y>.25]
+ R=[math.log10(y)for p,y in zip(t,v)if y>.25]
  n=len(T)
  if n<15or T[-1]-T[0]<14:return Q,None
  Y=[R[0]]+[median(R[i:][:3])for i in range(n-1)]
@@ -26,5 +26,5 @@ def c(t,v):
 R=os.getenv('MAKEFUN_INPUT_DIR','/input');T=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 for n in os.listdir(R):
  if'.in'in n:
-  e=json.load(open(R+'/'+n));p,q=c(*e.values())
-  open(T+'/'+n[:-2]+'out','w').write(json.dumps(dict(label=p,onset_time=q))+'\n')
+  d=json.load(open(R+'/'+n));l,w=c(*d.values())
+  open(T+'/'+n[:-2]+'out','w').write(json.dumps(dict(label=l,onset_time=w))+'\n')
