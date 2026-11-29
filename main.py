@@ -15,12 +15,12 @@ def C(t,v):
    if T[i-1]-T[s]>=1.5:K.append((s,i-1))
    s=-1
  if not K:return N,None
- p,q=K[-1];g=max(Y[p:q+1]);e=M(Y[-5:])
- if g>=b+.15 and e-b<.15 and T[p]-T[0]>=10 and p>=6:return'spike_recovery',T[p]
+ p,q=K[-1];k=max(Y[p:q+1]);e=M(Y[-5:])
+ if k>=b+.15 and e-b<.15 and T[p]-T[0]>=10 and p>=6:return'spike_recovery',T[p]
  if n-p<6:return Q,None
- d=M(Y[p+5:p+10])
+ u=M(Y[p+5:p+10])
  if e-b<.05:return N,None
- return('sustained_rise',T[p])if e-d>.05 else('step_stable',T[p])
+ return('sustained_rise',T[p])if e-u>.05 else('step_stable',T[p])
 G=os.environ.get;J=os.path.join
 i=G('MAKEFUN_INPUT_DIR','/input');o=G('MAKEFUN_OUTPUT_DIR','/output')
 for n in os.listdir(i):
