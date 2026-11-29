@@ -1,25 +1,24 @@
 import math,json,os;from statistics import*
 N,Q='no_change','insufficient_data'
 def c(t,v):
- a=[(x,math.log10(y))for y,x in zip(v,t)if y>.25];n=len(a)
- T,R=zip(*a)
- if n<15 or 14>T[-1]-T[0]:return Q,None
- R=R[:1]+R;Y=[median(R[i:i+3])for i in range(n)]
- b=mode(round(x,1)for x in Y[:2*n//5])
+ T,R=zip(*[(x,math.log10(y))for y,x in zip(v,t)if y>.25]);n=len(T)
+ if n<15or 14>T[-1]-T[0]:return Q,None
+ Y=[R[0]]+[median(R[i:i+3])for i in range(n-1)]
+ b=mode(map(round,Y[:2*n//5],[1]*n))
  s=-1;K=[]
- for i,y in enumerate(Y+[b-2]):
+ for i,y in enumerate(Y+[-1]):
   if y>.07+b:
    if s<0:s=i
-  elif s+1:
-   if T[i-1]-T[s]>=1.5:K+=[[s,i-1]]
+  elif~s:
+   if T[i-1]-T[s]>=1.5:K+=[s,i-1],
    s=-1
  if not K:return N,None
  p,q=K[-1];e=median(Y[-5:])
- if e-b<.15 and max(Y[p:q+1])>=b+.15 and 10<=T[p]-T[0] and p>5:return'spike_recovery',T[p]
+ if e-b<.15and max(Y[p:q+1])>=b+.15and 10<=T[p]-T[0]and p>5:return'spike_recovery',T[p]
  if n<6+p:return Q,None
  if e-b<.05:return N,None
- return('sustained_rise'if e-median(Y[p+5:][:5])>.05 else'step_stable'),T[p]
-G=os.getenv;i=G('MAKEFUN_INPUT_DIR','/input');o=G('MAKEFUN_OUTPUT_DIR','/output')
+ return'sustained_rise'if e-median(Y[p+5:][:5])>.05 else'step_stable',T[p]
+i=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
 for n in os.listdir(i):
  if'.in'in n:
   try:d=json.load(open(i+'/'+n));l,w=c(*d.values())
