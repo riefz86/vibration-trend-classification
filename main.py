@@ -1,7 +1,7 @@
 import math
 import os
-from statistics import*
-from json import*
+from statistics import *
+from json import *
 def c(a,c):
  T=[p for p,e in zip(a,c)if e>.25]
  R=[math.log10(e)for p,e in zip(a,c)if e>.25]
@@ -19,10 +19,10 @@ def c(a,c):
    if T[p-1]-T[s]>=1.5:L+=[s,p-1],
    s=-1
  if not L:return'no_change',None
- e=median(Z[-5:])
- p,q=L[-1]
+ e=median(Z[~4:])
+ p,q=L[~0]
  if e<b+.15and max(Z[p:q+1])>=b+.15and T[p]-T[0]>=10and p>5:return'spike_recovery',T[p]
- if n<p+6:
+ if p+5>=n:
   return'insufficient_data',None
  if e<b+.05:return'no_change',None
  if e-median(Z[p+5:][:5])>.05:return'sustained_rise',T[p]
