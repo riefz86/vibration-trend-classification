@@ -7,23 +7,29 @@ def c(t,v):
  n=len(T)
  if n<15or T[-1]-T[0]<14:return Q,None
  Y=[R[0]]+[median(R[i:i+3])for i in range(n-1)]
- b=mode(round(e,1)for e in Y[:2*n//5])
+ b=mode(round(e,1)for e in Y[:n*2//5])
  s=-1
  K=[]
  for p,e in enumerate(Y+[-1]):
   if e>.07+b:
-   if s<0:s=p
+   if s<0:
+    s=p
   elif~s:
    if T[p-1]-T[s]>=1.5:K+=[[s,p-1]]
    s=-1
- if not K:return'no_change',None
+ if not K:
+  return'no_change',None
  p,q=K[-1]
  e=median(Y[-5:])
- if e<b+.15and max(Y[p:q+1])>=b+.15and T[p]-T[0]>=10and p>5:return'spike_recovery',T[p]
- if n<6+p:return Q,None
- if e<b+.05:return'no_change',None
+ if e<b+.15and max(Y[p:q+1])>=b+.15and T[p]-T[0]>=10and p>5:
+  return'spike_recovery',T[p]
+ if n<6+p:
+  return Q,None
+ if e<b+.05:
+  return'no_change',None
  return'sustained_rise'if e-median(Y[p+5:p+10])>.05 else'step_stable',T[p]
-R=os.environ['MAKEFUN_INPUT_DIR'];T=os.environ['MAKEFUN_OUTPUT_DIR']
+R=os.environ['MAKEFUN_INPUT_DIR']
+T=os.environ['MAKEFUN_OUTPUT_DIR']
 for n in os.listdir(R):
  if'.in'in n:
   p,q=c(*json.load(open(R+'/'+n)).values())
