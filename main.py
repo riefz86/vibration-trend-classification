@@ -1,31 +1,25 @@
-import math
-import os
-from statistics import *
-from json import *
-def c(a,c):
- T=[p for p,i in zip(a,c)if i>.25]
- W=[math.log10(i)for p,i in zip(a,c)if i>.25]
- n=len(W)
- s=-1
- G=[]
- if n<15or T[-1]-T[0]<14:return'insufficient_data',None
- J=W[:1]+[median(W[i:][:3])for i in range(n-1)]
- h=mode(round(i,1)for i in J[:2*n//5])
- for p,i in enumerate(J+[-1]):
-  if i>.07+h:
-   if s<0:s=p
-  elif~s:
-   if T[p-1]-T[s]>=1.5:G+=[s,p-1],
-   s=-1
- if not G:return'no_change',None
- p,w=G[-1]
- i=median(J[-5:])
- if i<h+.15and max(J[p:w+1])>=h+.15and T[p]-T[0]>=10and p>5:return'spike_recovery',T[p]
- if n<p+6:return'insufficient_data',None
- if i<h+.05:return'no_change',None
- if i-median(J[p+5:][:5])>.05:return'sustained_rise',T[p]
- return'step_stable',T[p]
-W=os.environ['MAKEFUN_INPUT_DIR']
-T=os.environ['MAKEFUN_OUTPUT_DIR']
-for n in os.listdir(W):
- if'.in'in n:p,w=c(*load(open(W+'/'+n)).values());open(T+'/'+n[:-2]+'out','w').write(dumps(dict(label=p,onset_time=w))+'\n')
+import os,json
+from statistics import median as m
+I=os.getenv('MAKEFUN_INPUT_DIR','/input')
+O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+for f in os.listdir(I):
+ if'.in'not in f:continue
+ d=json.load(open(I+'/'+f));X,Y=d['timestamps'],d['values'];M=m(Y)
+ T,V=zip(*[z for z in zip(X,Y)if z[1]>M/5])
+ n=len(T);L='insufficient_data';o=None;u=0
+ if n>=15 and T[-1]-T[0]>=14:
+  L='no_change'
+  for k in range(10,n):
+   if T[k-1]-T[0]<10:continue
+   p=V[max(0,k-20):k];g=m(V[k:k+3]);P=m(p)
+   if g<=1.16*P or g<=.9*max(p):continue
+   W=V[k+3:k+10]
+   if len(W)<4:u=1;continue
+   q=m(W)
+   if q<=1.16*P:continue
+   if n-k<7 or T[-1]-T[k]<14:u=1;continue
+   o=(T[k-1]+T[k])/2;r=m(V[-7:])/q
+   L='spike_recovery'if r<.85 else'sustained_rise'if r>1.5 else'step_stable';break
+  else:
+   if u:L='insufficient_data'
+ print(json.dumps({'label':L,'onset_time':o}),file=open(O+'/'+f[:-3]+'.out','w'))
