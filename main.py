@@ -20,7 +20,7 @@ def c(a,c):
  if not b:return'no_change',None
  m,o=b[-1]
  i=median(r[-5:])
- if i<j+.15and max(r[m:o+1])>=j+.15and l[m]-l[0]>=10and m>5:return'spike_recovery',l[m]
+ if i<j+.15and max(r[m:])>=j+.15and l[m]-l[0]>=10and m>5:return'spike_recovery',l[m]
  if n<m+6:return'insufficient_data',None
  if i<j+.05:return'no_change',None
  if i-median(r[m+5:][:5])>.05:return'sustained_rise',l[m]
